@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { Menu, Phone, X } from "lucide-react";
 import type { Copy, SiteContext } from "../lib/types";
 
@@ -292,14 +292,12 @@ function Shell() {
                 </p>
               ))}
             </div>
-            <p className="mt-2 text-sm text-[#5E5148]">{z.phone_display}</p>
-            <p className="text-sm text-[#5E5148]">{z.email}</p>
-            <NavLink
-              to="/sitting"
-              className="mt-4 inline-block text-sm text-[#6B2030] underline underline-offset-4"
+            <a
+              href="tel:+919810044128"
+              className="mt-2 block text-sm text-[#5E5148]"
             >
-              Open an existing sitting
-            </NavLink>
+              {z.phone_display || "+91 98100 44128"}
+            </a>
           </div>
         </div>
         <div className="border-t border-[#E3D2B2] px-4 py-4 text-center text-[11px] tracking-[0.14em] text-[#8A7768]">

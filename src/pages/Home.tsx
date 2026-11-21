@@ -742,12 +742,56 @@ function ChamberMap({
 
 function ReelsSection() {
   const reels = [
-      { code: "DdbMIxhN2RU", handle: "@manthan_speaks_" },
-      { code: "DdjfGW9zXCv", handle: "@jantabreakingnews" },
-      { code: "DdwiUeTzFPn", handle: "@jantabreakingnews" },
+      {
+        platform: "Facebook",
+        url: "https://www.facebook.com/share/v/1FN4AYjPMi/?mibextid=wwXIfr",
+        embedUrl: "https://www.facebook.com/reel/1760960651773181/",
+        aspectRatio: 1,
+        handle: "Facebook interview",
+      },
+      {
+        platform: "Facebook",
+        url: "https://www.facebook.com/share/v/1E22XKVRw9/?mibextid=wwXIfr",
+        embedUrl: "https://www.facebook.com/reel/4159664980999015/",
+        aspectRatio: 0.8,
+        handle: "Facebook interview",
+      },
+      {
+        platform: "Facebook",
+        url: "https://www.facebook.com/share/v/18hhPbroCZ/?mibextid=wwXIfr",
+        embedUrl: "https://www.facebook.com/reel/28385984711055563/",
+        aspectRatio: 0.5625,
+        handle: "Facebook interview",
+      },
+      {
+        platform: "Facebook",
+        url: "https://www.facebook.com/share/v/19VMFT1wBA/?mibextid=wwXIfr",
+        embedUrl: "https://www.facebook.com/reel/1695397855477778/",
+        aspectRatio: 0.8,
+        handle: "Facebook interview",
+      },
+      {
+        platform: "Facebook",
+        url: "https://www.facebook.com/share/v/1EANX8P85m/?mibextid=wwXIfr",
+        embedUrl: "https://www.facebook.com/reel/874032672404143/",
+        aspectRatio: 0.8,
+        handle: "Facebook interview",
+      },
+      {
+        platform: "Instagram",
+        url: "https://www.instagram.com/reel/DdrJgcYToPf/?hvrq=MWNudWFxN3dueGFjag==",
+        embedUrl:
+          "https://www.instagram.com/reel/DdrJgcYToPf/embed/captioned/",
+        aspectRatio: 1,
+        handle: "Instagram interview",
+      },
     ],
     [idx, setIdx] = React.useState(0),
-    r = reels[idx];
+    r = reels[idx],
+    embedSrc =
+      r.platform === "Facebook"
+        ? `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(r.embedUrl)}&show_text=false&width=340`
+        : r.embedUrl;
   function prev() {
     setIdx((i) => (i - 1 + reels.length) % reels.length);
   }
@@ -770,14 +814,18 @@ function ReelsSection() {
           >
             ‹
           </button>
-          <div className="sj-reel-frame">
+          <div
+            className="sj-reel-frame"
+            style={{ aspectRatio: `${r.aspectRatio} / 1` }}
+          >
             <iframe
-              key={r.code}
-              src={`https://www.instagram.com/reel/${r.code}/embed/captioned/`}
+              key={r.url}
+              src={embedSrc}
               title={`Interview reel ${idx + 1}`}
               loading="lazy"
               allowFullScreen
               frameBorder="0"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
             />
           </div>
           <button
@@ -797,12 +845,12 @@ function ReelsSection() {
           </span>
           <span className="sj-reel-handle">{r.handle}</span>
           <a
-            href="https://www.instagram.com/manthan_speaks_/"
+            href={r.url}
             target="_blank"
             rel="noreferrer"
             className="sj-reel-link"
           >
-            View on Instagram ↗
+            View on {r.platform} ↗
           </a>
         </div>
         <div className="sj-reel-dots">
