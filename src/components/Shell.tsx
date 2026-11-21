@@ -293,10 +293,16 @@ function Shell() {
               ))}
             </div>
             <a
-              href="tel:+919810044128"
+              href="tel:+917206382574"
               className="mt-2 block text-sm text-[#5E5148]"
             >
-              {z.phone_display || "+91 98100 44128"}
+              {z.phone_display}
+            </a>
+            <a
+              href={`mailto:${z.email}`}
+              className="block text-sm text-[#5E5148]"
+            >
+              {z.email}
             </a>
           </div>
         </div>
